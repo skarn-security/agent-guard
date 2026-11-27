@@ -133,9 +133,9 @@ A value the user gives you in conversation is different: they are the one asking
 
 ## Read the output
 
-`skarn recent --format json` returns `session_count` and `sessions[]`, each carrying `session_id`, `tool`, `project`, `project_root`, `branch`, `model`, the per-kind counts, and the token totals. `session_id` is what every other command takes.
+`skarn recent --format json` returns `session_count` and `sessions[]`, each carrying `session_id`, `tool`, `project`, `project_root`, `branch`, `model`, the per-kind counts, and the token totals. `session_id` is what every other command takes. The envelope also carries `tools_dropped`, `stores_unreadable`, `sessions_truncated` and `session_folders_without_transcript`: a non-zero value means a session source failed discovery, a session store could not be read in full, a session in the window holds truncated or compacted transcript content, or a session folder in the window holds no transcript, so the list may be missing sessions or content. Tell the user when any of them is not zero rather than reporting the list as complete.
 
-`skarn stats --format json` returns `session_count`, a per-assistant count, `total_messages`, `project_count` and the token and cost aggregates. `--by project` and `--by date` group the same numbers.
+`skarn stats --format json` returns `session_count`, a per-assistant count, `total_messages`, `project_count`, the token and cost aggregates, and the same four coverage fields as `recent`. `--by project` and `--by date` group the same numbers and report the coverage gaps on stderr only, as every recall command does.
 
 `skarn tools` and `skarn mcps` return the tool and server names with call and failure counts. `skarn cmds` returns one row per shell command with its `timestamp`, `cli`, `project`, `is_error`, and the `command` string as it was run, with detected credentials masked.
 

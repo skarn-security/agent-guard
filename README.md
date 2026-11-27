@@ -16,7 +16,7 @@ The buttons add the local MCP server; the table installs the guard.
 
 [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_skarn_MCP-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=skarn&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22skarn%22%2C%22args%22%3A%5B%22mcp%22%5D%7D)
 
-Both buttons register the server as `skarn` and run `skarn mcp` from your PATH, so install the binary first. If you would rather not install it, the pinned launcher form works with only Node present: [Cursor](https://cursor.com/install-mcp?name=skarn&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBza2Fybi1zZWN1cml0eS9za2FybkAwLjM3LjAiLCJtY3AiXX0%3D) or [VS Code](https://vscode.dev/redirect/mcp/install?name=skarn&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40skarn-security%2Fskarn%400.37.0%22%2C%22mcp%22%5D%7D) - it downloads `@skarn-security/skarn@0.37.0` on first run and reuses the npx cache afterward; a newer Skarn needs a newer link.
+Both buttons register the server as `skarn` and run `skarn mcp` from your PATH, so install the binary first. If you would rather not install it, the pinned launcher form works with only Node present: [Cursor](https://cursor.com/install-mcp?name=skarn&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBza2Fybi1zZWN1cml0eS9za2FybkAwLjM4LjAiLCJtY3AiXX0%3D) or [VS Code](https://vscode.dev/redirect/mcp/install?name=skarn&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40skarn-security%2Fskarn%400.38.0%22%2C%22mcp%22%5D%7D) - it downloads `@skarn-security/skarn@0.38.0` on first run and reuses the npx cache afterward; a newer Skarn needs a newer link.
 
 | Host | Commands | Caveat |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Both buttons register the server as `skarn` and run `skarn mcp` from your PATH, 
 | Antigravity CLI | `git clone https://github.com/skarn-security/agent-guard`<br>`agy plugin install agent-guard/antigravity` | Fails closed; see Safety. |
 | Cursor | `mkdir -p ~/.cursor/plugins/local`<br>`git clone https://github.com/skarn-security/cursor-plugin ~/.cursor/plugins/local/skarn` | Listing pending. Cursor rejects a local plugin whose symlink target lies outside `~/.cursor/plugins/local`, so clone there, then run `Developer: Reload Window`. The hooks are macOS and Linux only, and fail open on Windows. |
 | Any host, via `skarn setup` | `skarn setup` | Installs the same hooks into the native config of Claude Code, Codex CLI, Cursor, Copilot CLI, Gemini CLI, Grok Build, Copilot in Code, Cline, and the Kiro CLI, but not Antigravity. |
+| Agent runtimes and gateways in Python (LangChain, OpenAI Agents SDK, Strands, ADK, an MCP server, LiteLLM) | `pip install skarn-guard` | The command installs the package only; mount the adapter for your runtime, which the [package page](https://pypi.org/project/skarn-guard/) shows for each one. The `skarn` binary must be on PATH or in `SKARN_BIN`. Without a license on the server, the guard runs in audit: the adapters log the binary's verdicts and block on none of them. With `mode="enforce"` and the default `on_error`, an adapter still blocks a call that the binary cannot answer. |
 
 Both guard plugins carry the `skarn-audit` skill. `skarn-recall`, a skill-only plugin in the same marketplace, reconstructs your past work from transcripts: `claude plugin install skarn-recall@skarn`, or `codex plugin add skarn-recall@skarn`.
 
@@ -53,7 +54,7 @@ Without the binary, a pinned launcher works:
   "mcpServers": {
     "skarn": {
       "command": "npx",
-      "args": ["-y", "@skarn-security/skarn@0.37.0", "mcp"]
+      "args": ["-y", "@skarn-security/skarn@0.38.0", "mcp"]
     }
   }
 }
@@ -81,7 +82,7 @@ Plugin and binary updates are independent.
 
 ## Safety
 
-The guard only tightens a decision. On Claude Code, Codex CLI, and Gemini CLI an event the guard cannot classify asks in enforce, degraded to a deny where the host has no ask channel, and `--strict` turns that ask into a deny and gates `Read` on Codex CLI and Gemini CLI (Claude Code gates `Read` in both modes); a scan-infrastructure failure yields allow on Codex and Gemini unless a licensed enforce runs `--strict`. The Antigravity CLI fails closed on every outcome except an explicit allow, in audit as well as enforce: a crash, a timeout, invalid JSON, or a missing `skarn` binary blocks the matched call. Install skarn before wiring that hook, and remove the entry before uninstalling it.
+The guard only tightens a decision. On Claude Code, Codex CLI, and Gemini CLI an event the guard cannot classify asks in enforce, degraded to a deny where the host has no ask channel, and `--strict` turns that ask into a deny and gates `Read` on Codex CLI and Gemini CLI (Claude Code gates `Read` in both modes, and the Copilot CLI, Copilot in Code and VS Code Copilot Chat gate every pre-execution read in both modes); a scan-infrastructure failure yields allow on Codex and Gemini unless a licensed enforce runs `--strict`. The Antigravity CLI fails closed on every outcome except an explicit allow, in audit as well as enforce: a crash, a timeout, invalid JSON, or a missing `skarn` binary blocks the matched call. Install skarn before wiring that hook, and remove the entry before uninstalling it. A call that removes, downgrades or silences the skarn hook (`agent-hook-removal`) is denied in enforce when the hook file the guard reads proves the change. Any other edit of the hook, and a change the guard cannot prove, is answered like a call the guard cannot classify. A shell command that names a credential file and runs a program whose name is computed at run time (`unresolved-program-exfiltration`) is answered like a call the guard cannot classify.
 
 Transcript content the recall skill reads leaves your machine for the model provider serving the agent; redaction masks the credentials Skarn detects, not everything you would call sensitive.
 
