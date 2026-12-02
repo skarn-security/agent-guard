@@ -87,7 +87,7 @@ If the user prefers not to install the binary, this version-pinned launcher need
   "mcpServers": {
     "skarn": {
       "command": "npx",
-      "args": ["-y", "@skarn-security/skarn@0.38.0", "mcp"]
+      "args": ["-y", "@skarn-security/skarn@0.39.0", "mcp"]
     }
   }
 }

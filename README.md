@@ -16,7 +16,7 @@ The buttons add the local MCP server; the table installs the guard.
 
 [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_skarn_MCP-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=skarn&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22skarn%22%2C%22args%22%3A%5B%22mcp%22%5D%7D)
 
-Both buttons register the server as `skarn` and run `skarn mcp` from your PATH, so install the binary first. If you would rather not install it, the pinned launcher form works with only Node present: [Cursor](https://cursor.com/install-mcp?name=skarn&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBza2Fybi1zZWN1cml0eS9za2FybkAwLjM4LjAiLCJtY3AiXX0%3D) or [VS Code](https://vscode.dev/redirect/mcp/install?name=skarn&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40skarn-security%2Fskarn%400.38.0%22%2C%22mcp%22%5D%7D) - it downloads `@skarn-security/skarn@0.38.0` on first run and reuses the npx cache afterward; a newer Skarn needs a newer link.
+Both buttons register the server as `skarn` and run `skarn mcp` from your PATH, so install the binary first. If you would rather not install it, the pinned launcher form works with only Node present: [Cursor](https://cursor.com/install-mcp?name=skarn&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBza2Fybi1zZWN1cml0eS9za2FybkAwLjM5LjAiLCJtY3AiXX0%3D) or [VS Code](https://vscode.dev/redirect/mcp/install?name=skarn&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40skarn-security%2Fskarn%400.39.0%22%2C%22mcp%22%5D%7D) - it downloads `@skarn-security/skarn@0.39.0` on first run and reuses the npx cache afterward; a newer Skarn needs a newer link.
 
 | Host | Commands | Caveat |
 | --- | --- | --- |
@@ -24,8 +24,8 @@ Both buttons register the server as `skarn` and run `skarn mcp` from your PATH, 
 | Codex CLI | `codex plugin marketplace add skarn-security/agent-guard`<br>`codex plugin add skarn-guard-codex@skarn` | Choose "Trust all and continue" at the "Hooks need review" prompt, or the hooks stay off. A hook change asks again. |
 | Gemini CLI | `gemini extensions install https://github.com/skarn-security/agent-guard` | The root is itself the Gemini extension, because Google's installer reads the manifest there, and carries the same hooks, skill, and MCP server. Install asks for consent and folder trust; answer both. |
 | Antigravity CLI | `git clone https://github.com/skarn-security/agent-guard`<br>`agy plugin install agent-guard/antigravity` | Fails closed; see Safety. |
-| Cursor | `mkdir -p ~/.cursor/plugins/local`<br>`git clone https://github.com/skarn-security/cursor-plugin ~/.cursor/plugins/local/skarn` | Listing pending. Cursor rejects a local plugin whose symlink target lies outside `~/.cursor/plugins/local`, so clone there, then run `Developer: Reload Window`. The hooks are macOS and Linux only, and fail open on Windows. |
-| Any host, via `skarn setup` | `skarn setup` | Installs the same hooks into the native config of Claude Code, Codex CLI, Cursor, Copilot CLI, Gemini CLI, Grok Build, Copilot in Code, Cline, and the Kiro CLI, but not Antigravity. |
+| Grok Build (formerly Cursor) | `mkdir -p ~/.cursor/plugins/local`<br>`git clone https://github.com/skarn-security/cursor-plugin ~/.cursor/plugins/local/skarn` | Listing pending. Cursor rejects a local plugin whose symlink target lies outside `~/.cursor/plugins/local`, so clone there, then run `Developer: Reload Window`. The hooks are macOS and Linux only, and fail open on Windows. |
+| Any host, via `skarn setup` | `skarn setup` | Installs the same hooks into the native config of Claude Code, Codex CLI, Grok Build (formerly Cursor), Copilot CLI, Gemini CLI, Grok Build CLI, Copilot in Code, Cline, and the Kiro CLI, but not Antigravity. |
 | Agent runtimes and gateways in Python (LangChain, OpenAI Agents SDK, Strands, ADK, an MCP server, LiteLLM) | `pip install skarn-guard` | The command installs the package only; mount the adapter for your runtime, which the [package page](https://pypi.org/project/skarn-guard/) shows for each one. The `skarn` binary must be on PATH or in `SKARN_BIN`. Without a license on the server, the guard runs in audit: the adapters log the binary's verdicts and block on none of them. With `mode="enforce"` and the default `on_error`, an adapter still blocks a call that the binary cannot answer. |
 
 Both guard plugins carry the `skarn-audit` skill. `skarn-recall`, a skill-only plugin in the same marketplace, reconstructs your past work from transcripts: `claude plugin install skarn-recall@skarn`, or `codex plugin add skarn-recall@skarn`.
@@ -54,7 +54,7 @@ Without the binary, a pinned launcher works:
   "mcpServers": {
     "skarn": {
       "command": "npx",
-      "args": ["-y", "@skarn-security/skarn@0.38.0", "mcp"]
+      "args": ["-y", "@skarn-security/skarn@0.39.0", "mcp"]
     }
   }
 }
