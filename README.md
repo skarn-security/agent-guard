@@ -1,4 +1,6 @@
 # Skarn guard: agent plugins
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-skarn-security-agent-guard-a88ee873/badge.svg)](https://www.tensorblock.co/mcp/servers/github-skarn-security-agent-guard-a88ee873)
+
 
 The Skarn guard is a pre-execution hook: before your agent runs a shell command, applies a patch, writes a file, fetches a URL, calls an MCP tool, or sends a prompt, the [Skarn](https://getskarn.com/?utm_source=agent-guard-readme&utm_medium=referral&utm_campaign=home&utm_content=intro) detection engine returns deny, ask, or allow. It scans locally, makes no network call, and prints no raw secret.
 
